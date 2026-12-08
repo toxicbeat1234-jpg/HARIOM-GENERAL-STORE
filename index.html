@@ -8,7 +8,6 @@
 :root{
   --bg:#07070f;
   --panel:rgba(255,255,255,.06);
-  --panel-strong:rgba(255,255,255,.12);
   --stroke:rgba(255,255,255,.14);
   --text:#eef2ff;
   --muted:#9aa4c7;
@@ -400,13 +399,13 @@ header .sub .dot{width:5px;height:5px;border-radius:50%;background:var(--accent3
   padding:14px;
 }
 .admin-box h4{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent3);margin-bottom:10px}
-#adminPanel input[type="text"],#adminPanel input[type="number"],#adminPanel input[type="file"]{
+#adminPanel input[type="text"],#adminPanel input[type="number"],#adminPanel input[type="file"],#adminPanel textarea{
   width:100%;padding:11px 12px;margin:6px 0;
   border:1px solid var(--stroke);border-radius:10px;
   font-size:14px;background:rgba(0,0,0,.4);color:var(--text);
-  outline:none;transition:.2s;
+  outline:none;transition:.2s;font-family:inherit;
 }
-#adminPanel input:focus{border-color:var(--accent3)}
+#adminPanel input:focus,#adminPanel textarea:focus{border-color:var(--accent3)}
 #adminPanel label{font-size:12px;color:var(--muted);display:block;margin-top:8px}
 #adminPanel button{
   width:100%;padding:12px;border:none;border-radius:10px;
@@ -416,7 +415,36 @@ header .sub .dot{width:5px;height:5px;border-radius:50%;background:var(--accent3
 }
 #adminPanel button:hover{filter:brightness(1.1)}
 #adminPanel button.ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid var(--stroke)}
+#adminPanel button.danger{background:rgba(255,45,85,.2);color:#ff8fa3;border:1px solid rgba(255,45,85,.4)}
 #preview{width:80px;height:80px;object-fit:cover;border-radius:10px;display:none;margin-top:8px;border:2px solid var(--accent3)}
+.admin-item-row{
+  display:flex;gap:8px;align-items:center;
+  padding:8px;border-radius:10px;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--stroke);
+  margin-bottom:6px;
+}
+.admin-item-row img,.admin-item-row .ph{
+  width:40px;height:40px;border-radius:8px;object-fit:cover;flex-shrink:0;
+  background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:16px;
+}
+.admin-item-row .info{flex:1;min-width:0}
+.admin-item-row .info .nm{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.admin-item-row .info .pr{font-size:11px;color:var(--accent2);font-weight:700}
+.admin-item-row .edit-btn{
+  background:rgba(0,229,255,.15);color:var(--accent3);
+  border:1px solid rgba(0,229,255,.4);
+  padding:6px 10px;border-radius:8px;font-size:11px;font-weight:800;
+  cursor:pointer;width:auto;margin:0;
+}
+.admin-item-row .edit-btn:hover{background:rgba(0,229,255,.3)}
+.admin-item-row .del-btn{
+  background:rgba(255,45,85,.15);color:#ff8fa3;
+  border:1px solid rgba(255,45,85,.4);
+  padding:6px 10px;border-radius:8px;font-size:11px;font-weight:800;
+  cursor:pointer;width:auto;margin:0;
+}
+.admin-item-row .del-btn:hover{background:rgba(255,45,85,.3)}
 /* ================= CART DRAWER ================= */
 #cartOverlay{
   position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);
@@ -507,9 +535,9 @@ footer .links a{color:var(--accent3);text-decoration:none;font-weight:600}
 <body>
 
 <header>
-  <div class="badge-top">⭐ Trusted Since 2015 • Manipurva, Tirwa ⭐</div>
+  <div class="badge-top" id="badgeTop">⭐ Trusted Since 2015 • Manipurva, Tirwa ⭐</div>
   <h1 id="mainTitle">🛒 HARIOM GENERAL STORE</h1>
-  <div class="sub">
+  <div class="sub" id="subLine">
     <span>📍 Manipurva, Thathiya Road, Tirwa, Kannauj</span>
     <span class="dot"></span>
     <span>⏰ 7 AM – 9 PM</span>
@@ -519,13 +547,13 @@ footer .links a{color:var(--accent3);text-decoration:none;font-weight:600}
   <img id="shopPhoto" alt="Shop Photo">
 </header>
 
-<div class="ticker"><span>🔥 COPY • LADIES SAMAAN • CREAM POWDER • PLASTIC KURSI • BIRTHDAY SAMAAN • PATANG • GHAR KA SAARA SAMAAN • HOME DELIVERY AVAILABLE 🔥</span></div>
+<div class="ticker"><span id="tickerText">🔥 COPY • LADIES SAMAAN • CREAM POWDER • PLASTIC KURSI • BIRTHDAY SAMAAN • PATANG • GHAR KA SAARA SAMAAN • HOME DELIVERY AVAILABLE 🔥</span></div>
 
 <div class="stats">
   <div class="stat"><div class="num" id="statItems">0</div><div class="lbl">Products</div></div>
   <div class="stat"><div class="num" id="statCats">0</div><div class="lbl">Categories</div></div>
-  <div class="stat"><div class="num">4.8★</div><div class="lbl">Rating</div></div>
-  <div class="stat"><div class="num">2K+</div><div class="lbl">Happy Customers</div></div>
+  <div class="stat"><div class="num" id="statRating">4.8★</div><div class="lbl">Rating</div></div>
+  <div class="stat"><div class="num" id="statCustomers">2K+</div><div class="lbl">Happy Customers</div></div>
 </div>
 
 <div class="top-btns">
@@ -537,37 +565,52 @@ footer .links a{color:var(--accent3);text-decoration:none;font-weight:600}
 
 <!-- ================= ADMIN PANEL ================= -->
 <div id="adminPanel">
-  <h2>⚙️ Admin Dashboard</h2>
-  <p class="subhint">Password: <b>1234</b> — Manage shop, products & stock</p>
+  <h2>⚙️ Admin Dashboard — Full Control</h2>
+  <p class="subhint">Password: <b>1234</b> — Website ki har cheez yahan se control karo</p>
 
   <div class="admin-grid">
     <div class="admin-box">
       <h4>🏪 Shop Settings</h4>
       <input id="shopName" placeholder="Dukaan Ka Naam" type="text">
       <input id="shopNumber" placeholder="WhatsApp Number (91XXXXXXXXXX)" type="text">
+      <input id="badgeTopInput" placeholder="Top Badge Text" type="text">
+      <input id="subLineInput" placeholder="Address / Timings line" type="text">
       <label>Dukaan Ki Photo:</label>
       <input type="file" id="shopPhotoInput" accept="image/*" onchange="readShopPhoto(event)">
       <button onclick="saveSettings()">💾 Save Settings</button>
     </div>
 
     <div class="admin-box">
-      <h4>📦 Add New Product</h4>
-      <input id="itemName" placeholder="Samaan Ka Naam" type="text">
-      <input id="itemDesc" placeholder="Detail / Description" type="text">
-      <input id="itemPrice" placeholder="Price (₹)" type="number" min="0" step="1">
-      <input id="itemMrp" placeholder="MRP (₹) — optional" type="number" min="0" step="1">
-      <input id="itemStock" placeholder="Stock Qty" type="number" min="0" step="1" value="10">
-      <label>Category:</label>
-      <input id="itemCat" placeholder="e.g. Stationery, Grocery" type="text">
-      <label>Samaan Ki Photo:</label>
+      <h4>📝 Website Text</h4>
+      <input id="tickerInput" placeholder="Ticker / Marquee Text" type="text">
+      <input id="statRatingInput" placeholder="Rating (e.g. 4.8★)" type="text">
+      <input id="statCustomersInput" placeholder="Happy Customers (e.g. 2K+)" type="text">
+      <button onclick="saveTextContent()">💾 Save Text</button>
+    </div>
+
+    <div class="admin-box">
+      <h4>➕ Add Product</h4>
+      <input id="itemName" placeholder="Product Name" type="text">
+      <input id="itemDesc" placeholder="Description" type="text">
+      <input id="itemPrice" placeholder="Price (₹)" type="number" min="0">
+      <input id="itemMrp" placeholder="MRP (₹) — optional" type="number" min="0">
+      <input id="itemStock" placeholder="Stock Qty" type="number" min="0" value="10">
+      <input id="itemCat" placeholder="Category (e.g. Stationery)" type="text">
+      <input id="itemTag" placeholder="Tag (e.g. NEW, HOT)" type="text">
+      <label>Product Photo:</label>
       <input type="file" id="itemPhoto" accept="image/*" onchange="readItemPhoto(event)">
       <img id="preview" alt="Preview">
       <button onclick="addItem()">+ Add Product</button>
     </div>
   </div>
 
+  <div class="admin-box" style="margin-top:12px">
+    <h4>📦 Manage Products (<span id="adminCount">0</span>)</h4>
+    <div id="adminItemList" style="max-height:300px;overflow-y:auto"></div>
+  </div>
+
   <button onclick="closeAdmin()" class="ghost">✖ Band Karo</button>
-  <button onclick="resetAll()" class="ghost" style="background:rgba(255,45,85,.15);color:#ff8fa3">🗑 Reset All Data</button>
+  <button onclick="resetAll()" class="danger">🗑 Reset All Data</button>
 </div>
 
 <!-- ================= TOOLBAR ================= -->
@@ -575,7 +618,7 @@ footer .links a{color:var(--accent3);text-decoration:none;font-weight:600}
   <div class="toolbar">
     <div class="search-box">
       <span class="icon">🔍</span>
-      <input id="searchInput" placeholder="Search samaan... (copy, cream, patang)" type="text" oninput="applyFilters()">
+      <input id="searchInput" placeholder="Search samaan..." type="text" oninput="applyFilters()">
     </div>
     <div class="chip-row" id="categoryChips"></div>
   </div>
@@ -607,46 +650,52 @@ footer .links a{color:var(--accent3);text-decoration:none;font-weight:600}
 <div id="toast"></div>
 
 <footer>
-  <div class="brand">HARIOM GENERAL STORE</div>
-  <div>Manipurva, Thathiya Road, Tirwa, Kannauj — 209727</div>
+  <div class="brand" id="footerBrand">HARIOM GENERAL STORE</div>
+  <div id="footerAddr">Manipurva, Thathiya Road, Tirwa, Kannauj — 209727</div>
   <div class="links">
     <a href="https://maps.app.goo.gl/EBnr8YEqCCUgEfxG8" target="_blank" rel="noopener">📍 Location</a>
     <a href="#" id="footerWa" target="_blank" rel="noopener">💬 WhatsApp</a>
     <a href="#" onclick="openAdmin();return false;">⚙️ Admin</a>
   </div>
-  <div style="margin-top:14px;font-size:11px;opacity:.6">© 2024 HARIOM GENERAL STORE • Made With ❤️ in Kannauj</div>
+  <div style="margin-top:14px;font-size:11px;opacity:.6">© 2024 <span id="footerBrand2">HARIOM GENERAL STORE</span> • Made With ❤️ in Kannauj</div>
 </footer>
 
 <script>
 /* =========================================================
    DATA MODEL
    ========================================================= */
-const STORAGE_KEYS = {
-  items:'hariom_rgb_v2',
-  name:'hariom_name',
-  number:'hariom_number',
-  shopPhoto:'hariom_shop_photo',
-  cart:'hariom_cart_v2'
+const KEYS = {
+  items:'hgs_items_v3',
+  cart:'hgs_cart_v3',
+  settings:'hgs_settings_v3'
 };
 
-const defaultItems = [
-  // Stationery
+const DEFAULT_SETTINGS = {
+  shopName: "HARIOM GENERAL STORE",
+  shopNumber: "919876543210",
+  shopPhoto: "",
+  badgeTop: "⭐ Trusted Since 2015 • Manipurva, Tirwa ⭐",
+  subLine: "📍 Manipurva, Thathiya Road, Tirwa, Kannauj • ⏰ 7 AM – 9 PM • ✨ Sab Kuch Ek Hi Jagah",
+  ticker: "🔥 COPY • LADIES SAMAAN • CREAM POWDER • PLASTIC KURSI • BIRTHDAY SAMAAN • PATANG • GHAR KA SAARA SAMAAN • HOME DELIVERY AVAILABLE 🔥",
+  statRating: "4.8★",
+  statCustomers: "2K+",
+  footerAddr: "Manipurva, Thathiya Road, Tirwa, Kannauj — 209727"
+};
+
+const DEFAULT_ITEMS = [
   {name:"Copy - Kitab", desc:"Copy, Pen, Pencil, School ka samaan", price:20, mrp:30, stock:100, cat:"Stationery", photo:"", tag:"BEST SELLER"},
   {name:"Pen (Set of 5)", desc:"Smooth writing ball pens", price:25, mrp:40, stock:80, cat:"Stationery", photo:"", tag:"NEW"},
   {name:"Pencil Box", desc:"Kids pencil box with sharpener", price:45, mrp:70, stock:40, cat:"Stationery", photo:"", tag:""},
   {name:"Notebook (200 pg)", desc:"Single line ruled notebook", price:40, mrp:55, stock:120, cat:"Stationery", photo:"", tag:""},
-  // Ladies
   {name:"Chudi Set", desc:"Colorful bangles set of 12", price:60, mrp:100, stock:50, cat:"Ladies", photo:"", tag:"HOT"},
   {name:"Bindi Pack", desc:"Fancy bindi pack (mixed)", price:15, mrp:25, stock:200, cat:"Ladies", photo:"", tag:""},
   {name:"Hair Clip Set", desc:"Stylish clips for girls", price:30, mrp:50, stock:70, cat:"Ladies", photo:"", tag:"NEW"},
   {name:"Kangan (Pair)", desc:"Traditional bangles pair", price:50, mrp:80, stock:35, cat:"Ladies", photo:"", tag:""},
-  // Beauty
   {name:"Tel (Hair Oil)", desc:"Coconut hair oil 200ml", price:80, mrp:110, stock:60, cat:"Beauty", photo:"", tag:"OFFER"},
   {name:"Powder", desc:"Face powder for daily use", price:55, mrp:85, stock:45, cat:"Beauty", photo:"", tag:""},
   {name:"Cream", desc:"Moisturizing cream 50g", price:70, mrp:100, stock:38, cat:"Beauty", photo:"", tag:""},
   {name:"Shampoo Sachet", desc:"Pack of 10 shampoo sachets", price:30, mrp:45, stock:150, cat:"Beauty", photo:"", tag:""},
   {name:"Sabun (Soap)", desc:"Bathing soap bar", price:35, mrp:50, stock:90, cat:"Beauty", photo:"", tag:""},
-  // Home
   {name:"Plastic Kursi", desc:"Strong plastic chair", price:350, mrp:500, stock:15, cat:"Home", photo:"", tag:"NEW"},
   {name:"Plastic Balti", desc:"20L plastic bucket", price:120, mrp:180, stock:25, cat:"Home", photo:"", tag:""},
   {name:"Plastic Tub", desc:"Large washing tub", price:180, mrp:260, stock:12, cat:"Home", photo:"", tag:""}
@@ -656,4 +705,505 @@ const defaultItems = [
    STATE
    ========================================================= */
 let items = [];
-let cart
+let cart = [];
+let settings = {...DEFAULT_SETTINGS};
+let tempPhoto = "";
+let editingIndex = -1;
+let currentFilter = "All";
+let searchQuery = "";
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+function $(id){return document.getElementById(id)}
+function esc(str){
+  if(!str) return '';
+  return String(str).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+function saveAll(){
+  localStorage.setItem(KEYS.items, JSON.stringify(items));
+  localStorage.setItem(KEYS.cart, JSON.stringify(cart));
+  localStorage.setItem(KEYS.settings, JSON.stringify(settings));
+}
+function showToast(msg){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+/* =========================================================
+   LOAD
+   ========================================================= */
+function loadData(){
+  try{
+    const s = JSON.parse(localStorage.getItem(KEYS.settings));
+    if(s && typeof s === 'object') settings = {...DEFAULT_SETTINGS, ...s};
+  }catch(e){ settings = {...DEFAULT_SETTINGS}; }
+
+  try{
+    const i = JSON.parse(localStorage.getItem(KEYS.items));
+    items = Array.isArray(i) && i.length ? i : JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+  }catch(e){ items = JSON.parse(JSON.stringify(DEFAULT_ITEMS)); }
+
+  try{
+    cart = JSON.parse(localStorage.getItem(KEYS.cart)) || [];
+  }catch(e){ cart = []; }
+
+  // Sync cart with items
+  cart = cart.filter(c => items.some(i => i.name === c.name));
+}
+
+/* =========================================================
+   RENDER
+   ========================================================= */
+function render(){
+  document.title = settings.shopName + " — Premium";
+  $('mainTitle').textContent = "🛒 " + settings.shopName;
+  $('badgeTop').textContent = settings.badgeTop;
+  $('subLine').innerHTML = esc(settings.subLine).replace(/ • /g,' <span class="dot"></span> ');
+  $('tickerText').textContent = settings.ticker;
+  $('statRating').textContent = settings.statRating;
+  $('statCustomers').textContent = settings.statCustomers;
+  $('footerBrand').textContent = settings.shopName;
+  $('footerBrand2').textContent = settings.shopName;
+  $('footerAddr').textContent = settings.footerAddr;
+
+  // Shop photo
+  const sp = $('shopPhoto');
+  if(settings.shopPhoto){
+    sp.src = settings.shopPhoto;
+    sp.style.display = "block";
+  } else {
+    sp.style.display = "none";
+    sp.removeAttribute('src');
+  }
+
+  // WhatsApp
+  const waLink = "https://wa.me/" + settings.shopNumber + "?text=" + encodeURIComponent("Namaste! Mujhe " + settings.shopName + " se samaan chahiye");
+  $('waBtn').href = waLink;
+  $('footerWa').href = waLink;
+
+  // Admin inputs
+  $('shopName').value = settings.shopName;
+  $('shopNumber').value = settings.shopNumber;
+  $('badgeTopInput').value = settings.badgeTop;
+  $('subLineInput').value = settings.subLine;
+  $('tickerInput').value = settings.ticker;
+  $('statRatingInput').value = settings.statRating;
+  $('statCustomersInput').value = settings.statCustomers;
+
+  // Stats
+  $('statItems').textContent = items.length;
+  const cats = [...new Set(items.map(i=>i.cat||'Other'))];
+  $('statCats').textContent = cats.length;
+
+  // Chips
+  renderChips(cats);
+
+  // Products
+  renderProducts();
+
+  // Admin product list
+  renderAdminList();
+
+  // Cart
+  updateCartBadge();
+  renderCart();
+}
+
+function renderChips(cats){
+  const row = $('categoryChips');
+  row.innerHTML = '';
+  ["All", ...cats].forEach(c => {
+    const btn = document.createElement('button');
+    btn.className = 'chip' + (currentFilter === c ? ' active' : '');
+    btn.textContent = c;
+    btn.onclick = () => { currentFilter = c; renderChips(cats); renderProducts(); };
+    row.appendChild(btn);
+  });
+}
+
+function renderProducts(){
+  const box = $('list');
+  box.innerHTML = '';
+  const q = searchQuery.trim().toLowerCase();
+  const filtered = items.filter(it => {
+    const catMatch = currentFilter === 'All' || (it.cat||'Other') === currentFilter;
+    const sMatch = !q || (it.name||'').toLowerCase().includes(q) || (it.desc||'').toLowerCase().includes(q) || (it.cat||'').toLowerCase().includes(q);
+    return catMatch && sMatch;
+  });
+  $('resultHint').textContent = filtered.length + " product" + (filtered.length===1?'':'s') + " found";
+  if(!filtered.length){
+    box.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:50px 20px;color:var(--muted);font-size:15px">😕 Koi samaan nahi mila.</div>';
+    return;
+  }
+  filtered.forEach((it, idx) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.animationDelay = (idx * 0.05) + 's';
+
+    let mediaHTML = (it.photo && it.photo.trim())
+      ? `<div class="media"><img src="${esc(it.photo)}" alt="" onerror="this.style.display='none';this.parentNode.querySelector('.ph').style.display='flex'"><div class="ph" style="display:none">📦</div></div>`
+      : `<div class="media"><div class="ph">📦</div></div>`;
+
+    const tagHTML = it.tag ? `<span class="tag">${esc(it.tag)}</span>` : '';
+    const stock = Number(it.stock) || 0;
+    let stockClass = '', stockText = '';
+    if(stock <= 0){ stockClass = 'out'; stockText = 'Out of Stock'; }
+    else if(stock <= 10){ stockClass = 'low'; stockText = stock + ' left'; }
+    else stockText = 'In Stock';
+    const price = Number(it.price) || 0;
+    const mrp = Number(it.mrp) || 0;
+    const priceHTML = `₹${price}${mrp > price ? `<span class="mrp">₹${mrp}</span>` : ''}`;
+    const disabled = stock <= 0 ? 'disabled' : '';
+
+    card.innerHTML = `
+      ${mediaHTML}
+      ${tagHTML}
+      <span class="stock ${stockClass}">${stockText}</span>
+      <div class="body">
+        <h3>${esc(it.name)}</h3>
+        <div class="desc">${esc(it.desc||'')}</div>
+        <div class="price-row"><div class="price">${priceHTML}</div></div>
+        <div class="actions">
+          <button class="btn-add" ${disabled} onclick="addToCart('${esc(it.name).replace(/'/g,"\\'")}')">${stock<=0?'Out of Stock':'+ Add to Cart'}</button>
+        </div>
+      </div>`;
+    box.appendChild(card);
+  });
+}
+
+function renderAdminList(){
+  const box = $('adminItemList');
+  $('adminCount').textContent = items.length;
+  if(!items.length){
+    box.innerHTML = '<p style="color:var(--muted);text-align:center;padding:20px;font-size:13px">Koi product nahi</p>';
+    return;
+  }
+  box.innerHTML = '';
+  items.forEach((it, i) => {
+    const row = document.createElement('div');
+    row.className = 'admin-item-row';
+    const imgHTML = (it.photo && it.photo.trim())
+      ? `<img src="${esc(it.photo)}" alt="">`
+      : `<div class="ph">📦</div>`;
+    row.innerHTML = `
+      ${imgHTML}
+      <div class="info">
+        <div class="nm">${esc(it.name)}</div>
+        <div class="pr">₹${it.price} • Stock: ${it.stock} • ${esc(it.cat||'Other')}</div>
+      </div>
+      <button class="edit-btn" onclick="editItem(${i})">✏️ Edit</button>
+      <button class="del-btn" onclick="deleteItem(${i})">🗑</button>`;
+    box.appendChild(row);
+  });
+}
+
+/* =========================================================
+   FILTERS
+   ========================================================= */
+function applyFilters(){
+  searchQuery = $('searchInput').value;
+  renderProducts();
+}
+
+/* =========================================================
+   CART
+   ========================================================= */
+function findItem(name){ return items.find(i => i.name === name); }
+
+function addToCart(name){
+  const item = findItem(name);
+  if(!item) return;
+  if(Number(item.stock) <= 0){ showToast("Yeh samaan out of stock hai"); return; }
+  const line = cart.find(c => c.name === name);
+  if(line){
+    if(line.qty >= Number(item.stock)){ showToast("Stock limit reached"); return; }
+    line.qty += 1;
+  } else {
+    cart.push({ name: item.name, price: Number(item.price)||0, qty: 1 });
+  }
+  saveAll();
+  updateCartBadge();
+  renderCart();
+  showToast("✅ " + name + " add ho gaya");
+}
+
+function changeQty(name, delta){
+  const line = cart.find(c => c.name === name);
+  if(!line) return;
+  const item = findItem(name);
+  const max = item ? Number(item.stock) : 999;
+  if(delta > 0 && line.qty >= max){ showToast("Stock limit"); return; }
+  line.qty += delta;
+  if(line.qty <= 0) cart = cart.filter(c => c.name !== name);
+  saveAll();
+  updateCartBadge();
+  renderCart();
+}
+
+function removeFromCart(name){
+  cart = cart.filter(c => c.name !== name);
+  saveAll();
+  updateCartBadge();
+  renderCart();
+}
+
+function updateCartBadge(){
+  $('cartCount').textContent = cart.reduce((s,c)=>s+c.qty,0);
+}
+
+function renderCart(){
+  const box = $('cartItems');
+  const tot = $('cartTotal');
+  if(!cart.length){
+    box.innerHTML = '<div class="empty-cart">🛒<br><br>Cart khali hai.<br>Products add karo!</div>';
+    tot.textContent = '₹0';
+    return;
+  }
+  box.innerHTML = '';
+  let total = 0;
+  cart.forEach(line => {
+    const item = findItem(line.name);
+    const price = item ? Number(item.price)||0 : line.price;
+    total += price * line.qty;
+    const imgHTML = (item && item.photo && item.photo.trim())
+      ? `<img src="${esc(item.photo)}" alt="" onerror="this.style.display='none';this.parentNode.querySelector('.ph').style.display='flex'"><div class="ph" style="display:none">📦</div>`
+      : `<div class="ph">📦</div>`;
+    const div = document.createElement('div');
+    div.className = 'cart-line';
+    div.innerHTML = `
+      ${imgHTML}
+      <div class="info">
+        <div class="nm">${esc(line.name)}</div>
+        <div class="pr">₹${price} × ${line.qty} = ₹${price*line.qty}</div>
+      </div>
+      <div class="qty">
+        <button onclick="changeQty('${esc(line.name).replace(/'/g,"\\'")}',-1)">−</button>
+        <span>${line.qty}</span>
+        <button onclick="changeQty('${esc(line.name).replace(/'/g,"\\'")}',1)">+</button>
+      </div>
+      <button class="cart-rm" onclick="removeFromCart('${esc(line.name).replace(/'/g,"\\'")}')">✕</button>`;
+    box.appendChild(div);
+  });
+  tot.textContent = '₹' + total;
+}
+
+function openCart(){
+  $('cartOverlay').style.display = 'block';
+  requestAnimationFrame(()=>$('cartDrawer').classList.add('open'));
+}
+function closeCart(){
+  $('cartDrawer').classList.remove('open');
+  setTimeout(()=>{$('cartOverlay').style.display='none';}, 300);
+}
+
+function checkoutWhatsApp(){
+  if(!cart.length){ showToast("Cart khali hai!"); return; }
+  let msg = "🛒 *ORDER — " + settings.shopName + "*\n\n";
+  let total = 0;
+  cart.forEach(line => {
+    const item = findItem(line.name);
+    const price = item ? Number(item.price)||0 : line.price;
+    const sub = price * line.qty;
+    total += sub;
+    msg += "• " + line.name + " × " + line.qty + " = ₹" + sub + "\n";
+  });
+  msg += "\n*Total: ₹" + total + "*\n\n📍 Address bhejein.\nDhanyavaad! 🙏";
+  window.open("https://wa.me/" + settings.shopNumber + "?text=" + encodeURIComponent(msg), '_blank');
+}
+
+/* =========================================================
+   ADMIN
+   ========================================================= */
+function openAdmin(){
+  const p = prompt("🔒 Admin Password Daalo");
+  if(p === null) return;
+  if(p.trim() !== "1234"){ showToast("❌ Galat Password!"); return; }
+  $('adminPanel').style.display = 'block';
+  editingIndex = -1;
+  resetItemForm();
+  showToast("✅ Admin panel khul gaya");
+  setTimeout(()=>$('adminPanel').scrollIntoView({behavior:'smooth', block:'start'}), 100);
+}
+
+function closeAdmin(){
+  $('adminPanel').style.display = 'none';
+  editingIndex = -1;
+  resetItemForm();
+  render();
+}
+
+function resetItemForm(){
+  tempPhoto = "";
+  $('itemName').value = "";
+  $('itemDesc').value = "";
+  $('itemPrice').value = "";
+  $('itemMrp').value = "";
+  $('itemStock').value = "10";
+  $('itemCat').value = "";
+  $('itemTag').value = "";
+  $('itemPhoto').value = "";
+  $('preview').style.display = 'none';
+  // Reset the add button label
+  const btn = document.querySelector('#adminPanel .admin-box:nth-child(3) button:last-of-type');
+  if(btn) btn.textContent = "+ Add Product";
+}
+
+function readItemPhoto(e){
+  const f = e.target.files[0];
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    tempPhoto = r.result;
+    $('preview').src = tempPhoto;
+    $('preview').style.display = 'block';
+  };
+  r.readAsDataURL(f);
+}
+
+function readShopPhoto(e){
+  const f = e.target.files[0];
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    settings.shopPhoto = r.result;
+    saveAll();
+    render();
+    showToast("📸 Shop photo update ho gayi");
+  };
+  r.readAsDataURL(f);
+}
+
+function saveSettings(){
+  const name = $('shopName').value.trim();
+  const num = $('shopNumber').value.trim();
+  const badge = $('badgeTopInput').value.trim();
+  const sub = $('subLineInput').value.trim();
+  if(name) settings.shopName = name;
+  if(num) settings.shopNumber = num;
+  if(badge) settings.badgeTop = badge;
+  if(sub) settings.subLine = sub;
+  saveAll();
+  render();
+  showToast("💾 Settings save ho gayi");
+}
+
+function saveTextContent(){
+  const ticker = $('tickerInput').value.trim();
+  const rating = $('statRatingInput').value.trim();
+  const cust = $('statCustomersInput').value.trim();
+  if(ticker) settings.ticker = ticker;
+  if(rating) settings.statRating = rating;
+  if(cust) settings.statCustomers = cust;
+  saveAll();
+  render();
+  showToast("💾 Text content save ho gaya");
+}
+
+function addItem(){
+  const name = $('itemName').value.trim();
+  const desc = $('itemDesc').value.trim();
+  const price = Number($('itemPrice').value) || 0;
+  const mrp = Number($('itemMrp').value) || 0;
+  const stock = Number($('itemStock').value) || 0;
+  const cat = $('itemCat').value.trim() || "Other";
+  const tag = $('itemTag').value.trim();
+
+  if(!name){ showToast("❌ Naam daalo"); return; }
+  if(price <= 0){ showToast("❌ Price sahi daalo"); return; }
+
+  if(editingIndex >= 0){
+    // Edit mode
+    const dup = items.some((it, i) => i !== editingIndex && it.name.toLowerCase() === name.toLowerCase());
+    if(dup){ showToast("❌ Yeh naam kisi aur product ka hai"); return; }
+    const old = items[editingIndex];
+    items[editingIndex] = {
+      name, desc, price, mrp, stock, cat, tag,
+      photo: tempPhoto || old.photo
+    };
+    saveAll();
+    showToast("✏️ " + name + " update ho gaya");
+    editingIndex = -1;
+    resetItemForm();
+  } else {
+    if(items.some(i => i.name.toLowerCase() === name.toLowerCase())){
+      showToast("❌ Yeh product pehle se hai");
+      return;
+    }
+    items.push({ name, desc, price, mrp, stock, cat, tag, photo: tempPhoto });
+    saveAll();
+    showToast("✅ " + name + " add ho gaya");
+    resetItemForm();
+  }
+  render();
+}
+
+function editItem(i){
+  editingIndex = i;
+  const it = items[i];
+  $('itemName').value = it.name;
+  $('itemDesc').value = it.desc || '';
+  $('itemPrice').value = it.price;
+  $('itemMrp').value = it.mrp || '';
+  $('itemStock').value = it.stock || 0;
+  $('itemCat').value = it.cat || '';
+  $('itemTag').value = it.tag || '';
+  tempPhoto = it.photo || '';
+  if(tempPhoto){
+    $('preview').src = tempPhoto;
+    $('preview').style.display = 'block';
+  } else {
+    $('preview').style.display = 'none';
+  }
+  const btn = document.querySelector('#adminPanel .admin-box:nth-child(3) button:last-of-type');
+  if(btn) btn.textContent = "💾 Update Product";
+  $('adminPanel').scrollIntoView({behavior:'smooth', block:'start'});
+  showToast("✏️ Edit mode — change karke Update dabao");
+}
+
+function deleteItem(i){
+  const name = items[i].name;
+  if(!confirm("🗑 '" + name + "' hatana hai?")) return;
+  items.splice(i, 1);
+  cart = cart.filter(c => c.name !== name);
+  saveAll();
+  render();
+  showToast("🗑 " + name + " hata diya");
+}
+
+function resetAll(){
+  if(!confirm("⚠️ Sab data delete ho jayega. Pakka?")) return;
+  if(!confirm("Aakhri baar — RESET?")) return;
+  localStorage.removeItem(KEYS.items);
+  localStorage.removeItem(KEYS.cart);
+  localStorage.removeItem(KEYS.settings);
+  items = JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+  cart = [];
+  settings = {...DEFAULT_SETTINGS};
+  saveAll();
+  render();
+  closeAdmin();
+  showToast("🗑 Sab reset ho gaya");
+}
+
+/* =========================================================
+   KEYBOARD
+   ========================================================= */
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){
+    if($('cartDrawer').classList.contains('open')) closeCart();
+    if($('adminPanel').style.display === 'block') closeAdmin();
+  }
+});
+
+/* =========================================================
+   INIT
+   ========================================================= */
+loadData();
+render();
+</script>
+</body>
+</html>
