@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HARIOM GENERAL STORE - RGB</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#0a0a15;color:#fff;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(45deg,#ff0000,#ff7300,#fffb00,#48ff00,#00ffd5,#002bff,#7a00ff,#ff00c8,#ff0000);background-size:400% 400%;animation:rgbBg 12s ease infinite;opacity:.18;z-index:-1}
+@keyframes rgbBg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+header{position:relative;text-align:center;padding:26px 12px 18px;background:rgba(255,255,255,.08);backdrop-filter:blur(15px);border-bottom:3px solid transparent;border-image:linear-gradient(90deg,red,orange,yellow,green,cyan,blue,violet,red) 1;overflow:hidden}
+header::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:shine 2.5s infinite}
+@keyframes shine{0%{left:-80%}100%{left:130%}}
+header h1{font-size:30px;font-weight:900;background:linear-gradient(90deg,#ff004c,#ffea00,#00ffea,#ff00ff,#ff004c);background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:textRGB 3s linear infinite}
+@keyframes textRGB{to{background-position:300% 0}}
+header p{color:#ddd;margin-top:5px}
+#shopPhoto{width:100%;max-height:230px;object-fit:cover;border-radius:20px;margin-top:12px;border:3px solid #fff;box-shadow:0 0 25px #ff00ff,0 0 50px #00ffff;display:none}
+.marquee{background:linear-gradient(90deg,#ff004c,#ffea00,#00ff88,#00ffff);color:#000;font-weight:900;padding:8px;white-space:nowrap;overflow:hidden}
+.marquee span{display:inline-block;animation:marquee 12s linear infinite}
+@keyframes marquee{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.top-btns{display:flex;gap:10px;justify-content:center;padding:15px;flex-wrap:wrap}
+.glow-btn{padding:13px 18px;border:none;border-radius:50px;font-size:15px;font-weight:900;cursor:pointer;text-decoration:none;color:#fff}
+.map{background:linear-gradient(45deg,#00ff88,#00bfff)}
+.wa{background:linear-gradient(45deg,#25D366,#00ffea)}
+.admin-btn{background:linear-gradient(45deg,#ff00c8,#7a00ff)}
+.container{padding:15px;max-width:900px;margin:auto}
+.card{background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.05));backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.4);border-radius:22px;padding:12px;margin-bottom:14px;display:flex;gap:12px;align-items:center;cursor:pointer;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:.2s}
+.card:active{transform:scale(.97)}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,red,orange,yellow,green,cyan,blue,violet,red);background-size:300% 100%;animation:textRGB 3s linear infinite}
+.card img{width:85px;height:85px;object-fit:cover;border-radius:16px;border:2px solid #fff;box-shadow:0 0 15px #00ffff;flex-shrink:0}
+.card h3{font-size:18px}.card p{color:#ddd;font-size:13px;margin-top:3px}
+.price{font-size:20px;font-weight:900;color:#00ff88;text-shadow:0 0 10px #00ff88}
+.old-price{font-size:13px;color:#aaa;text-decoration:line-through;margin-left:5px}
+.badge{background:linear-gradient(90deg,#ff004c,#ffea00);color:#000;font-size:11px;font-weight:900;padding:4px 8px;border-radius:20px;display:inline-block;margin-top:6px}
+.tap-hint{font-size:11px;color:#00ffff;margin-top:4px}
+.del{background:#ff0033;color:#fff;border:none;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:bold;z-index:2}
+.edit{background:#ffea00;color:#000;border:none;padding:8px 10px;border-radius:10px;cursor:pointer;font-weight:bold;z-index:2}
+/* MODAL - CARD TAP KARNE PAR */
+#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);z-index:99;align-items:center;justify-content:center;padding:15px}
+#modal.open{display:flex}
+.modal-box{background:linear-gradient(160deg,#1a1a35,#0a0a20);border:2px solid #ff00ff;border-radius:25px;width:100%;max-width:420px;overflow:hidden;box-shadow:0 0 40px #ff00ff,0 0 60px #00ffff;animation:pop .3s ease}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-box img{width:100%;height:240px;object-fit:cover}
+.modal-body{padding:16px}
+.modal-body h2{font-size:24px}
+.modal-body p{color:#ddd;margin:8px 0;font-size:15px;line-height:1.5}
+.modal-price{font-size:28px;font-weight:900;color:#00ff88}
+.modal-btns{display:flex;gap:10px;margin-top:14px}
+.modal-btns a,.modal-btns button{flex:1;padding:13px;border:none;border-radius:12px;font-weight:900;font-size:15px;cursor:pointer;text-decoration:none;text-align:center}
+.order{background:#25D366;color:#fff}.close{background:#333;color:#fff}
+#adminPanel{display:none;background:rgba(20,20,40,.95);padding:16px;border-radius:20px;border:2px solid #ff00ff;margin:15px auto;max-width:900px}
+#adminPanel input{width:100%;padding:13px;margin:8px 0;border:1px solid #666;border-radius:12px;font-size:16px;background:#111;color:#fff}
+#adminPanel button{width:100%;padding:13px;background:linear-gradient(90deg,#ff00c8,#00ffff);color:#000;border:none;border-radius:12px;font-size:16px;font-weight:900;cursor:pointer;margin-top:6px}
+#preview{width:85px;height:85px;object-fit:cover;border-radius:12px;display:none;margin-top:5px;border:2px solid #fff}
+footer{text-align:center;padding:20px;color:#aaa;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>🛒 HARIOM GENERAL STORE</h1>
+<p>Manipurva, Thathiya Road, Tirwa, Kannauj</p>
+<p>✨ Card Par Tap Karo - Price + Detail Dekho ✨</p>
+<img id="shopPhoto">
+</header>
+<div class="marquee"><span>🔥 COPY • LADIES SAMAAN • CREAM POWDER • PLASTIC KURSI • BIRTHDAY SAMAAN • PATANG • GHAR KA SAARA SAMAAN 🔥</span></div>
+<div class="top-btns">
+<a class="glow-btn map" href="https://maps.app.goo.gl/EBnr8YEqCCUgEfxG8" target="_blank">📍 LOCATION</a>
+<a class="glow-btn wa" id="waBtn" href="#" target="_blank">💬 WHATSAPP</a>
+<button class="glow-btn admin-btn" onclick="openAdmin()">⚙️ ADMIN</button>
+</div>
+<div id="adminPanel">
+<h2 style="text-align:center">⚙️ ADMIN PANEL</h2>
+<input id="shopName" placeholder="Dukaan Ka Naam">
+<input id="shopNumber" placeholder="WhatsApp Number - 91XXXXXXXXXX">
+<label>Dukaan Ki Photo:</label>
+<input type="file" accept="image/*" onchange="readShopPhoto(event)">
+<input id="itemName" placeholder="Samaan Ka Naam">
+<input id="itemDesc" placeholder="Detail - Full Jankari">
+<input id="itemPrice" type="number" placeholder="Price - jaise 50">
+<input id="itemOldPrice" type="number" placeholder="Purana Price - jaise 80 (MRP)">
+<input id="itemStock" placeholder="Stock - jaise Available / 10 Piece">
+<label>Samaan Ki Photo:</label>
+<input type="file" accept="image/*" onchange="readItemPhoto(event)">
+<img id="preview">
+<button onclick="saveSettings()">💾 SETTINGS SAVE</button>
+<button onclick="addItem()">+ PHOTO + PRICE KE SAATH JODO</button>
+<button onclick="closeAdmin()" style="background:#333;color:#fff">BAND KARO</button>
+<p style="font-size:13px;text-align:center;margin-top:8px">Password: <b>1234</b></p>
+</div>
+<div class="container" id="list"></div>
+
+<!-- MODAL -->
+<div id="modal" onclick="if(event.target.id==='modal') closeModal()">
+<div class="modal-box">
+<img id="mPhoto">
+<div class="modal-body">
+<h2 id="mName"></h2>
+<p id="mDesc"></p>
+<p>Stock: <b id="mStock" style="color:#00ff88"></b></p>
+<div><span class="modal-price" id="mPrice"></span><span class="old-price" id="mOldPrice" style="font-size:16px"></span></div>
+<p style="font-size:12px;color:#00ffff">✅ Manipurva, Tirwa me Home Delivery Available</p>
+<div class="modal-btns">
+<a class="order" id="mOrder" href="#" target="_blank">💬 WhatsApp Order</a>
+<button class="close" onclick="closeModal()">BAND KARO</button>
+</div>
+</div>
+</div>
+</div>
+
+<footer>HARIOM GENERAL STORE • Manipurva, Tirwa</footer>
+<script>
+let defaultItems=[
+{name:"Copy - Kitab",desc:"Copy 200 Page, Pen, Pencil, School ka pura samaan. Achhi quality wali copy.",price:30,oldPrice:50,stock:"Available",photo:"",tag:"BEST SELLER"},
+{name:"Ladies Samaan",desc:"Chudi, Bindi, Clip, Kangan, Nail Polish - Sab naya design.",price:49,oldPrice:99,stock:"Available",photo:"",tag:"NEW"},
+{name:"Tel, Powder, Cream",desc:"Baalon ka Tel, Powder, Face Cream, Shampoo, Sabun - Original.",price:99,oldPrice:140,stock:"Available",photo:"",tag:"OFFER"},
+{name:"Plastic Kursi, Balti",desc:"Majboot Plastic Kursi, Balti, Tub - Tutegi nahi, lambi chalegi.",price:250,oldPrice:350,stock:"5 Piece",photo:"",tag:"NEW"},
+{name:"Birthday Samaan",desc:"Gubbara, Candle, Topi, Party Samaan - Pura set mil jayega.",price:149,oldPrice:250,stock:"Available",photo:"",tag:"PARTY"},
+{name:"Ghar Ka Samaan",desc:"Biscuit, Namkeen, Masale, Chai, Cheeni, Dal, Chawal - Sab kuch.",price:20,oldPrice:30,stock:"Available",photo:"",tag:"DAILY"},
+{name:"Patang - Manjha",desc:"Patang, Manjha, Dor, Charkhi - Udan wali majboot patang.",price:10,oldPrice:20,stock:"Available",photo:"",tag:"TRENDING"}
+];
+let items=JSON.parse(localStorage.getItem('hariom_final'))||defaultItems;
+let shopName=localStorage.getItem('hariom_name')||"HARIOM GENERAL STORE";
+let shopNumber=localStorage.getItem('hariom_number')||"919876543210";
+let shopPhotoSaved=localStorage.getItem('hariom_shop_photo')||"";
+let tempPhoto=""; let editIndex=-1;
+function readItemPhoto(e){let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=()=>{tempPhoto=r.result; document.getElementById('preview').src=tempPhoto; document.getElementById('preview').style.display="block";}; r.readAsDataURL(f);}
+function readShopPhoto(e){let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=()=>{shopPhotoSaved=r.result; localStorage.setItem('hariom_shop_photo',shopPhotoSaved); render(); alert("Dukaan Photo Lag Gayi!");}; r.readAsDataURL(f);}
+function render(){document.querySelector('header h1').innerText="🛒 "+shopName; let sp=document.getElementById('shopPhoto'); if(shopPhotoSaved){sp.src=shopPhotoSaved; sp.style.display="block";} else sp.style.display="none"; let box=document.getElementById('list'); box.innerHTML=""; items.forEach((it,i)=>{let img=it.photo?`<img src="${it.photo}">`:`<img src="https://via.placeholder.com/85?text=📸">`; box.innerHTML+=`<div class="card" onclick="openModal(${i})">${img}<div style="flex:1"><h3>${i+1}. ${it.name}</h3><p>${it.desc.substring(0,45)}...</p><div><span class="price">₹${it.price}</span><span class="old-price">₹${it.oldPrice}</span></div><span class="badge">🔥 ${it.tag}</span><div class="tap-hint">👆 Tap Karo - Full Detail Dekho</div></div><div style="display:flex;flex-direction:column;gap:5px"><button class="edit" onclick="event.stopPropagation();editItem(${i})" style="display:none">Edit</button><button class="del" onclick="event.stopPropagation();deleteItem(${i})" style="display:none">Hatao</button></div></div>`;}); document.getElementById('waBtn').href="https://wa.me/"+shopNumber+"?text=Namaste! Mujhe Hariom General Store se samaan chahiye"; document.getElementById('shopName').value=shopName; document.getElementById('shopNumber').value=shopNumber;}
+function openModal(i){let it=items[i]; document.getElementById('mPhoto').src=it.photo||"https://via.placeholder.com/400?text=HARIOM+STORE"; document.getElementById('mName').innerText=it.name; document.getElementById('mDesc').innerText=it.desc; document.getElementById('mStock').innerText=it.stock; document.getElementById('mPrice').innerText="₹"+it.price; document.getElementById('mOldPrice').innerText="₹"+it.oldPrice; document.getElementById('mOrder').href="https://wa.me/"+shopNumber+"?text=Namaste! Mujhe "+encodeURIComponent(it.name)+" - Rs "+it.price+" wala chahiye"; document.getElementById('modal').classList.add('open');}
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+function openAdmin(){let p=prompt("Admin Password Daalo"); if(p==="1234"){document.getElementById('adminPanel').style.display="block"; document.querySelectorAll('.del,.edit').forEach(b=>b.style.display="block");} else alert("Galat Password!");}
+function closeAdmin(){document.getElementById('adminPanel').style.display="none"; render();}
+function saveSettings(){shopName=document.getElementById('shopName').value||shopName; shopNumber=document.getElementById('shopNumber').value||shopNumber; localStorage.setItem('hariom_name',shopName); localStorage.setItem('hariom_number',shopNumber); render(); alert("Save Ho Gaya!");}
+function addItem(){let n=document.getElementById('itemName').value; let d=document.getElementById('itemDesc').value; let pr=document.getElementById('itemPrice').value||0; let op=document.getElementById('itemOldPrice').value||pr; let st=document.getElementById('itemStock').value||"Available"; if(!n){alert("Naam to daalo!"); return;} if(editIndex>=0){items[editIndex]={name:n,desc:d,price:Number(pr),oldPrice:Number(op),stock:st,photo:tempPhoto||items[editIndex].photo,tag:"UPDATED"}; editIndex=-1; alert("Update Ho Gaya!");} else {items.push({name:n,desc:d,price:Number(pr),oldPrice:Number(op),stock:st,photo:tempPhoto,tag:"NEW"}); alert("Jod Diya!");} localStorage.setItem('hariom_final',JSON.stringify(items)); tempPhoto=""; document.getElementById('itemName').value=""; document.getElementById('itemDesc').value=""; document.getElementById('itemPrice').value=""; document.getElementById('itemOldPrice').value=""; document.getElementById('itemStock').value=""; document.getElementById('preview').style.display="none"; render();}
+function editItem(i){openAdmin(); let it=items[i]; editIndex=i; document.getElementById('itemName').value=it.name; document.getElementById('itemDesc').value=it.desc; document.getElementById('itemPrice').value=it.price; document.getElementById('itemOldPrice').value=it.oldPrice; document.getElementById('itemStock').value=it.stock; tempPhoto=it.photo; alert("Ab upar Price / Photo badal ke Save dabao - Update ho jayega"); window.scrollTo(0,0);}
+function deleteItem(i){if(confirm("Hatana hai?")){items.splice(i,1); localStorage.setItem('hariom_final',JSON.stringify(items)); render();}}
+render();
+</script>
+</body>
+  </html>
