@@ -351,7 +351,6 @@ header .sub .dot{width:5px;height:5px;border-radius:50%;background:var(--accent3
 .card .desc{font-size:12.5px;color:var(--muted);line-height:1.5;flex:1}
 .card .price-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
 .card .price{font-size:18px;font-weight:900;color:#fff}
-.card .price small{font-size:11px;color:var(--muted);font-weight:600;text-decoration:line-through;margin-left:6px}
 .card .price .mrp{color:var(--muted);text-decoration:line-through;font-weight:600;font-size:12px;margin-left:6px}
 .card .actions{display:flex;gap:8px;margin-top:6px}
 .btn-add{
@@ -650,4 +649,11 @@ const defaultItems = [
   // Home
   {name:"Plastic Kursi", desc:"Strong plastic chair", price:350, mrp:500, stock:15, cat:"Home", photo:"", tag:"NEW"},
   {name:"Plastic Balti", desc:"20L plastic bucket", price:120, mrp:180, stock:25, cat:"Home", photo:"", tag:""},
-  {name:"Plastic Tub", desc:"Large washing tub", price:180, mrp:260, stock:12, cat:"
+  {name:"Plastic Tub", desc:"Large washing tub", price:180, mrp:260, stock:12, cat:"Home", photo:"", tag:""}
+];
+
+/* =========================================================
+   STATE
+   ========================================================= */
+let items = [];
+let cart
