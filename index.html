@@ -364,7 +364,7 @@ footer { text-align: center; padding: 30px 20px; color: var(--muted); font-size:
       <input id="shopName" placeholder="Shop Name" type="text">
       <input id="shopNumber" placeholder="WhatsApp Number" type="text">
       <input id="subLineInput" placeholder="Address / Timings" type="text">
-      <label style="font-size:11px; color:var(--muted); margin-top:8px; display:block;">Shop Photo:</label>
+      <label style="font-size:11px; color:var(--muted); margin-top:8px; display:block;">Shop Logo / Photo:</label>
       <input type="file" id="shopPhotoInput" accept="image/*" onchange="readShopPhoto(event)">
       <button onclick="saveSettings()">💾 Save Settings</button>
     </div>
@@ -448,7 +448,7 @@ footer { text-align: center; padding: 30px 20px; color: var(--muted); font-size:
 </footer>
 
 <script>
-const KEYS = { items:'hgs_items_v9', cart:'hgs_cart_v9', settings:'hgs_settings_v9', theme:'hgs_theme_v9' };
+const KEYS = { items:'hgs_items_final', cart:'hgs_cart_final', settings:'hgs_settings_final', theme:'hgs_theme_final' };
 
 const DEFAULT_SETTINGS = {
   shopName: "HARIOM GENERAL STORE",
@@ -508,7 +508,6 @@ function render(){
   $('footerBrand').textContent = settings.shopName;
   $('footerAddr').textContent = settings.subLine.split('•')[0];
 
-  // Info Drawer
   $('infoName').textContent = settings.shopName;
   $('infoAddr').textContent = settings.subLine.split('•')[0];
   $('infoPhone').textContent = "+" + settings.shopNumber;
@@ -638,17 +637,34 @@ function closeAdmin(){
   render();
 }
 
+function compressAndSetImage(file, callback) {
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement('canvas');
+      const MAX_WIDTH = 500;
+      const scaleSize = MAX_WIDTH / img.width;
+      canvas.width = MAX_WIDTH;
+      canvas.height = img.height * scaleSize;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      callback(canvas.toDataURL('image/jpeg', 0.7)); 
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
 function readShopPhoto(e){
   const f = e.target.files[0];
   if(!f) return;
-  const r = new FileReader();
-  r.onload = () => { 
-    settings.shopPhoto = r.result; 
+  compressAndSetImage(f, function(compressedData) {
+    settings.shopPhoto = compressedData; 
     saveAll(); 
     render(); 
-    showToast("📸 Photo updated successfully!"); 
-  };
-  r.readAsDataURL(f);
+    showToast("📸 Shop Logo Updated!"); 
+  });
 }
 
 function saveSettings(){
@@ -676,40 +692,51 @@ function resetItemForm(){
 function readItemPhoto(e){
   const f = e.target.files[0];
   if(!f) return;
-  const r = new FileReader();
-  r.onload = () => { 
-    tempPhoto = r.result; 
+  compressAndSetImage(f, function(compressedData) {
+    tempPhoto = compressedData; 
     $('preview').src = tempPhoto; 
     $('preview').style.display = 'block'; 
-  };
-  r.readAsDataURL(f);
+  });
 }
 
+// ✅ FIX: सही तरीके से प्रोडक्ट जोड़ना और अपडेट करना
 function addItem(){
   const name = $('itemName').value.trim();
   const price = Number($('itemPrice').value) || 0;
-  if(!name || price <= 0){ showToast("❌ Name & Price required"); return; }
+  
+  if(!name){ showToast("❌ Product Name required"); return; }
+  if(price <= 0){ showToast("❌ Valid Price required"); return; }
 
   const newItem = {
-    name, price,
-    desc: $('itemDesc').value.trim(),
-    mrp: Number($('itemMrp').value) || 0,
+    name: name, 
+    price: price,
+    desc: $('itemDesc').value.trim() || "No description",
+    mrp: Number($('itemMrp').value) || price, // अगर MRP नहीं डाला तो price ही MRP बन जाएगी
     stock: Number($('itemStock').value) || 0,
     cat: $('itemCat').value.trim() || "Other",
-    tag: $('itemTag').value.trim(),
+    tag: $('itemTag').value.trim() || "NEW",
     photo: tempPhoto
   };
 
   if(editingIndex >= 0){
-    // यहाँ फोटो को फोर्स अपडेट किया गया है
-    items[editingIndex] = { ...items[editingIndex], ...newItem, photo: tempPhoto };
-    showToast("✏️ Product Updated");
+    items[editingIndex] = { ...items[editingIndex], ...newItem, photo: tempPhoto || items[editingIndex].photo };
+    showToast("✏️ Product Updated Successfully!");
   } else {
-    if(items.some(i => i.name.toLowerCase() === name.toLowerCase())){ showToast("❌ Product Already Exists"); return; }
-    items.push(newItem); showToast("✅ Product Added");
+    // चेक करें कि कहीं यह प्रोडक्ट पहले से तो नहीं है
+    const exists = items.some(i => i.name.toLowerCase() === name.toLowerCase());
+    if(exists){ 
+      showToast("❌ इस नाम का प्रोडक्ट पहले से मौजूद है!"); 
+      return; 
+    }
+    
+    // नया प्रोडक्ट लिस्ट में जोड़ें
+    items.push(newItem); 
+    showToast("✅ नया प्रोडक्ट जुड़ गया!");
   }
+  
+  // डेटा सेव करें और स्क्रीन को अपडेट करें
   saveAll(); 
-  render(); // पूरा पेज और एडमिन लिस्ट तुरंत रिफ्रेश होगी
+  render(); 
   resetItemForm();
 }
 
@@ -731,7 +758,7 @@ function editItem(i){
     $('preview').style.display = 'none'; 
   }
   
-  $('addEditBtn').textContent = "💾 Update";
+  $('addEditBtn').textContent = "💾 Update Product";
   $('adminPanel').scrollIntoView({behavior:'smooth', block:'start'});
 }
 
@@ -740,7 +767,7 @@ function deleteItem(i){
     const name = items[i].name;
     items.splice(i, 1);
     cart = cart.filter(c => c.name !== name);
-    saveAll(); render(); showToast("Deleted");
+    saveAll(); render(); showToast("Product Deleted");
   }
 }
 
@@ -822,7 +849,6 @@ function checkoutWhatsApp(){
   window.open("https://wa.me/" + settings.shopNumber + "?text=" + encodeURIComponent(msg), '_blank');
 }
 
-/* --- THEME & SEARCH --- */
 function toggleTheme(){
   document.body.classList.toggle('light-mode');
   const isLight = document.body.classList.contains('light-mode');
