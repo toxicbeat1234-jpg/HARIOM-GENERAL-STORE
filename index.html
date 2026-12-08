@@ -3,99 +3,651 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HARIOM GENERAL STORE - RGB</title>
+<title>HARIOM GENERAL STORE — Premium</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#0a0a15;color:#fff;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;background:linear-gradient(45deg,#ff0000,#ff7300,#fffb00,#48ff00,#00ffd5,#002bff,#7a00ff,#ff00c8,#ff0000);background-size:400% 400%;animation:rgbBg 12s ease infinite;opacity:.18;z-index:-1}
-@keyframes rgbBg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-header{text-align:center;padding:28px 12px 20px;background:rgba(255,255,255,.08);backdrop-filter:blur(15px);border-bottom:3px solid #ff00ff;position:relative;overflow:hidden}
-header::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:shine 2.5s infinite}
-@keyframes shine{0%{left:-80%}100%{left:130%}}
-header h1{font-size:32px;font-weight:900;background:linear-gradient(90deg,#ff004c,#ffea00,#00ffea,#ff00ff,#ff004c);background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:textRGB 3s linear infinite}
-@keyframes textRGB{to{background-position:300% 0}}
-header p{color:#ddd;margin-top:6px}
-#shopPhoto{width:100%;max-height:230px;object-fit:cover;border-radius:20px;margin-top:14px;border:3px solid #fff;box-shadow:0 0 25px #ff00ff,0 0 50px #00ffff;display:none}
-.search{padding:14px 15px 0;max-width:900px;margin:auto}
-.search input{width:100%;padding:14px 16px;border-radius:30px;border:2px solid #ff00ff;outline:none;background:#1a1a2e;color:#fff;font-size:15px}
-.top-btns{display:flex;gap:10px;justify-content:center;padding:16px;flex-wrap:wrap}
-.glow-btn{padding:13px 18px;border:none;border-radius:50px;font-size:15px;font-weight:900;cursor:pointer;text-decoration:none;color:#fff;box-shadow:0 5px 20px rgba(0,0,0,.4)}
-.glow-btn:active{transform:scale(.95)}
-.map{background:linear-gradient(45deg,#00ff88,#00bfff)}
-.wa{background:linear-gradient(45deg,#25D366,#00ffea);color:#000}
-.call{background:linear-gradient(45deg,#ff004c,#ff7300)}
-.admin-btn{background:linear-gradient(45deg,#ff00c8,#7a00ff)}
-.container{padding:15px;max-width:900px;margin:auto}
-.card{background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.05));backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.4);border-radius:22px;padding:12px;margin-bottom:14px;display:flex;gap:12px;align-items:center;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-.card:hover{transform:scale(1.02)}
-.card img{width:85px;height:85px;object-fit:cover;border-radius:16px;border:2px solid #fff;flex-shrink:0}
-.card h3{font-size:19px}.card p{color:#ddd;font-size:14px;margin-top:3px}
-.badge{background:linear-gradient(90deg,#ff004c,#ffea00);color:#000;font-size:11px;font-weight:900;padding:4px 8px;border-radius:20px;display:inline-block;margin-top:6px}
-.price{color:#00ff88;font-weight:900;font-size:18px;margin-top:4px}
-.orderBtn{background:#25D366;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:900;margin-top:6px;cursor:pointer}
-.del{background:#ff0033;color:#fff;border:none;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:bold}
-#adminPanel{display:none;background:rgba(20,20,40,.95);padding:16px;border-radius:20px;border:2px solid #ff00ff;margin:15px auto;max-width:900px}
-#adminPanel input{width:100%;padding:13px;margin:8px 0;border:1px solid #666;border-radius:12px;font-size:16px;background:#111;color:#fff}
-#adminPanel button{width:100%;padding:13px;background:linear-gradient(90deg,#ff00c8,#00ffff);color:#000;border:none;border-radius:12px;font-size:16px;font-weight:900;cursor:pointer;margin-top:6px}
-#preview{width:85px;height:85px;object-fit:cover;border-radius:12px;display:none;margin-top:5px;border:2px solid #fff}
-footer{text-align:center;padding:20px;color:#aaa;font-size:13px}
-.marquee{background:linear-gradient(90deg,#ff004c,#ffea00,#00ff88,#00ffff);color:#000;font-weight:900;padding:8px;white-space:nowrap;overflow:hidden}
-.marquee span{display:inline-block;animation:marquee 12s linear infinite}
-@keyframes marquee{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
-.float{position:fixed;bottom:18px;right:14px;background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;z-index:99;box-shadow:0 0 20px #25D366}
+:root{
+  --bg:#07070f;
+  --panel:rgba(255,255,255,.06);
+  --panel-strong:rgba(255,255,255,.12);
+  --stroke:rgba(255,255,255,.14);
+  --text:#eef2ff;
+  --muted:#9aa4c7;
+  --accent1:#ff2d75;
+  --accent2:#ffd23f;
+  --accent3:#00e5ff;
+  --accent4:#8b5cf6;
+  --success:#22c55e;
+  --danger:#ff2d55;
+  --radius:20px;
+  --shadow:0 18px 40px rgba(0,0,0,.45);
+  --font:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font);
+  overflow-x:hidden;
+  min-height:100vh;
+  position:relative;
+}
+/* ================= AMBIENT RGB BACKGROUND ================= */
+body::before{
+  content:"";
+  position:fixed;
+  inset:-40%;
+  background:
+    radial-gradient(45% 45% at 15% 20%,rgba(255,45,117,.28),transparent 70%),
+    radial-gradient(40% 40% at 85% 15%,rgba(0,229,255,.25),transparent 70%),
+    radial-gradient(45% 45% at 50% 90%,rgba(139,92,246,.28),transparent 70%),
+    radial-gradient(35% 35% at 90% 85%,rgba(255,210,63,.20),transparent 70%);
+  filter:blur(40px);
+  animation:ambient 22s ease-in-out infinite alternate;
+  z-index:-2;
+}
+@keyframes ambient{
+  0%{transform:translate(-3%,-2%) scale(1)}
+  50%{transform:translate(3%,2%) scale(1.08)}
+  100%{transform:translate(-2%,3%) scale(1.03)}
+}
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Ccircle cx='2' cy='2' r='1' fill='%23ffffff' opacity='0.06'/%3E%3C/svg%3E");
+  z-index:-1;
+  pointer-events:none;
+}
+/* ================= HEADER ================= */
+header{
+  position:relative;
+  text-align:center;
+  padding:34px 16px 26px;
+  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02));
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--stroke);
+  overflow:hidden;
+}
+header::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,#ff2d75,#ffd23f,#00e5ff,#8b5cf6,#ff2d75);
+  background-size:300% 100%;
+  height:3px;
+  bottom:0;
+  animation:lineFlow 5s linear infinite;
+}
+@keyframes lineFlow{to{background-position:300% 0}}
+header .badge-top{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:11px;
+  letter-spacing:2.5px;
+  font-weight:800;
+  text-transform:uppercase;
+  color:#0a0a15;
+  background:linear-gradient(90deg,var(--accent2),var(--accent3));
+  padding:6px 16px;
+  border-radius:999px;
+  margin-bottom:14px;
+  box-shadow:0 6px 20px rgba(255,210,63,.35);
+}
+header h1{
+  font-size:clamp(26px,5vw,44px);
+  font-weight:900;
+  letter-spacing:.5px;
+  line-height:1.1;
+  background:linear-gradient(90deg,#ff2d75,#ffd23f,#00e5ff,#8b5cf6,#ff2d75);
+  background-size:300% 100%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:textFlow 5s linear infinite;
+}
+@keyframes textFlow{to{background-position:300% 0}}
+header .sub{
+  color:var(--muted);
+  margin-top:10px;
+  font-size:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+header .sub .dot{width:5px;height:5px;border-radius:50%;background:var(--accent3);display:inline-block}
+#shopPhoto{
+  width:100%;
+  max-width:720px;
+  max-height:250px;
+  object-fit:cover;
+  border-radius:18px;
+  margin:18px auto 0;
+  border:2px solid rgba(255,255,255,.7);
+  box-shadow:0 0 28px rgba(0,229,255,.35),0 0 60px rgba(255,45,117,.25);
+  display:none;
+}
+/* ================= TICKER ================= */
+.ticker{
+  background:linear-gradient(90deg,#ff2d75,#ffd23f,#22c55e,#00e5ff);
+  color:#08080f;
+  font-weight:900;
+  font-size:13px;
+  letter-spacing:.5px;
+  padding:10px 0;
+  overflow:hidden;
+  white-space:nowrap;
+  position:relative;
+}
+.ticker span{display:inline-block;animation:ticker 22s linear infinite;padding-left:100%}
+@keyframes ticker{to{transform:translateX(-100%)}}
+/* ================= STATS BAR ================= */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:10px;
+  max-width:960px;
+  margin:18px auto 0;
+  padding:0 16px;
+}
+.stat{
+  background:var(--panel);
+  border:1px solid var(--stroke);
+  border-radius:16px;
+  padding:12px 8px;
+  text-align:center;
+  backdrop-filter:blur(12px);
+}
+.stat .num{
+  font-size:20px;
+  font-weight:900;
+  background:linear-gradient(90deg,var(--accent3),var(--accent2));
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.stat .lbl{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:4px}
+/* ================= TOOLBAR ================= */
+.toolbar-wrap{max-width:1100px;margin:26px auto 0;padding:0 16px}
+.toolbar{
+  background:var(--panel);
+  border:1px solid var(--stroke);
+  border-radius:var(--radius);
+  padding:14px;
+  backdrop-filter:blur(18px);
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+  box-shadow:var(--shadow);
+}
+.search-box{
+  flex:1 1 220px;
+  position:relative;
+  display:flex;
+  align-items:center;
+}
+.search-box input{
+  width:100%;
+  padding:12px 14px 12px 42px;
+  background:rgba(0,0,0,.4);
+  border:1px solid var(--stroke);
+  border-radius:12px;
+  color:var(--text);
+  font-size:15px;
+  outline:none;
+  transition:.2s;
+}
+.search-box input:focus{border-color:var(--accent3);box-shadow:0 0 0 3px rgba(0,229,255,.15)}
+.search-box .icon{position:absolute;left:14px;font-size:16px;opacity:.7}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{
+  padding:9px 14px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:700;
+  color:var(--muted);
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--stroke);
+  cursor:pointer;
+  transition:.2s;
+  white-space:nowrap;
+}
+.chip:hover{color:#fff;border-color:var(--accent3)}
+.chip.active{
+  color:#08080f;
+  background:linear-gradient(90deg,var(--accent3),var(--accent2));
+  border-color:transparent;
+  box-shadow:0 6px 18px rgba(0,229,255,.3);
+}
+/* ================= TOP ACTION BUTTONS ================= */
+.top-btns{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  flex-wrap:wrap;
+  padding:18px 16px 0;
+  max-width:1100px;
+  margin:auto;
+}
+.glow-btn{
+  padding:13px 22px;
+  border:none;
+  border-radius:999px;
+  font-size:14px;
+  font-weight:800;
+  cursor:pointer;
+  text-decoration:none;
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 8px 24px rgba(0,0,0,.35);
+  transition:transform .15s, box-shadow .2s;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.glow-btn:hover{box-shadow:0 0 0 2px rgba(255,255,255,.25),0 10px 30px rgba(0,0,0,.4)}
+.glow-btn:active{transform:scale(.96)}
+.map{background:linear-gradient(135deg,#22c55e,#00bfff)}
+.wa{background:linear-gradient(135deg,#25D366,#00e5ff);color:#06301a}
+.cart{background:linear-gradient(135deg,#ffd23f,#ff8a00);color:#2b1a00;position:relative}
+.cart .count{
+  background:#08080f;color:#ffd23f;
+  font-size:11px;font-weight:900;
+  border-radius:999px;
+  min-width:20px;height:20px;
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:0 6px;
+  margin-left:2px;
+}
+.admin-btn{background:linear-gradient(135deg,#8b5cf6,#ff2d75)}
+/* ================= CONTAINER / GRID ================= */
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:26px 16px 10px;
+}
+.section-head{
+  display:flex;align-items:baseline;justify-content:space-between;
+  gap:12px;margin:6px 0 18px;flex-wrap:wrap;
+}
+.section-head h2{
+  font-size:clamp(20px,3.6vw,28px);
+  font-weight:900;
+  letter-spacing:.3px;
+}
+.section-head h2 span{
+  background:linear-gradient(90deg,var(--accent1),var(--accent2));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.section-head .hint{color:var(--muted);font-size:13px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+  gap:16px;
+}
+/* ================= PRODUCT CARD ================= */
+.card{
+  position:relative;
+  background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+  border:1px solid var(--stroke);
+  border-radius:var(--radius);
+  overflow:hidden;
+  backdrop-filter:blur(14px);
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  transition:transform .25s, box-shadow .25s, border-color .25s;
+  animation:cardIn .5s ease both;
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(255,255,255,.3);
+  box-shadow:0 26px 50px rgba(0,0,0,.55),0 0 0 1px rgba(0,229,255,.25);
+}
+.card .media{
+  position:relative;
+  height:170px;
+  overflow:hidden;
+  background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.12),rgba(0,0,0,.5));
+}
+.card .media img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .5s;
+  display:block;
+}
+.card:hover .media img{transform:scale(1.08)}
+.card .media .ph{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:44px;opacity:.5;
+}
+.card .tag{
+  position:absolute;top:12px;left:12px;
+  font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;
+  padding:5px 10px;border-radius:999px;
+  background:linear-gradient(90deg,var(--accent1),var(--accent2));
+  color:#08080f;
+  box-shadow:0 4px 14px rgba(255,45,117,.4);
+}
+.card .stock{
+  position:absolute;top:12px;right:12px;
+  font-size:10px;font-weight:800;
+  padding:5px 9px;border-radius:999px;
+  background:rgba(0,0,0,.55);
+  border:1px solid var(--stroke);
+  color:var(--success);
+  backdrop-filter:blur(6px);
+}
+.card .stock.low{color:var(--accent2)}
+.card .stock.out{color:var(--danger)}
+.card .body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:16px;font-weight:800;line-height:1.3}
+.card .desc{font-size:12.5px;color:var(--muted);line-height:1.5;flex:1}
+.card .price-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
+.card .price{font-size:18px;font-weight:900;color:#fff}
+.card .price small{font-size:11px;color:var(--muted);font-weight:600;text-decoration:line-through;margin-left:6px}
+.card .price .mrp{color:var(--muted);text-decoration:line-through;font-weight:600;font-size:12px;margin-left:6px}
+.card .actions{display:flex;gap:8px;margin-top:6px}
+.btn-add{
+  flex:1;
+  padding:10px;
+  border:none;border-radius:12px;
+  font-weight:800;font-size:13px;cursor:pointer;
+  background:linear-gradient(135deg,var(--accent3),var(--accent4));
+  color:#08080f;
+  transition:.2s;
+}
+.btn-add:hover{filter:brightness(1.1)}
+.btn-add:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.6)}
+.btn-wa{
+  padding:10px 12px;border-radius:12px;
+  border:1px solid var(--stroke);
+  background:rgba(255,255,255,.05);
+  color:#fff;font-size:13px;font-weight:700;cursor:pointer;
+  text-decoration:none;display:inline-flex;align-items:center;justify-content:center;
+  transition:.2s;
+}
+.btn-wa:hover{background:rgba(37,211,102,.2);border-color:#25D366}
+/* ================= ADMIN PANEL ================= */
+#adminPanel{
+  display:none;
+  max-width:1100px;
+  margin:22px auto 0;
+  padding:18px;
+  background:linear-gradient(160deg,rgba(20,20,40,.92),rgba(10,10,25,.95));
+  border:1px solid rgba(139,92,246,.5);
+  border-radius:var(--radius);
+  backdrop-filter:blur(20px);
+  box-shadow:0 0 40px rgba(139,92,246,.25);
+  animation:cardIn .4s ease;
+}
+#adminPanel h2{
+  text-align:center;font-size:20px;margin-bottom:4px;
+  background:linear-gradient(90deg,var(--accent4),var(--accent3));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+#adminPanel .subhint{text-align:center;color:var(--muted);font-size:12px;margin-bottom:14px}
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.admin-box{
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--stroke);
+  border-radius:14px;
+  padding:14px;
+}
+.admin-box h4{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent3);margin-bottom:10px}
+#adminPanel input[type="text"],#adminPanel input[type="number"],#adminPanel input[type="file"]{
+  width:100%;padding:11px 12px;margin:6px 0;
+  border:1px solid var(--stroke);border-radius:10px;
+  font-size:14px;background:rgba(0,0,0,.4);color:var(--text);
+  outline:none;transition:.2s;
+}
+#adminPanel input:focus{border-color:var(--accent3)}
+#adminPanel label{font-size:12px;color:var(--muted);display:block;margin-top:8px}
+#adminPanel button{
+  width:100%;padding:12px;border:none;border-radius:10px;
+  font-size:14px;font-weight:900;cursor:pointer;margin-top:8px;
+  background:linear-gradient(90deg,var(--accent4),var(--accent3));
+  color:#08080f;transition:.2s;
+}
+#adminPanel button:hover{filter:brightness(1.1)}
+#adminPanel button.ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid var(--stroke)}
+#preview{width:80px;height:80px;object-fit:cover;border-radius:10px;display:none;margin-top:8px;border:2px solid var(--accent3)}
+/* ================= CART DRAWER ================= */
+#cartOverlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);
+  z-index:90;display:none;
+}
+#cartDrawer{
+  position:fixed;top:0;right:0;height:100%;width:min(400px,92vw);
+  background:linear-gradient(180deg,#10101f,#07070f);
+  border-left:1px solid var(--stroke);
+  z-index:95;transform:translateX(105%);
+  transition:transform .35s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column;
+  box-shadow:-20px 0 60px rgba(0,0,0,.6);
+}
+#cartDrawer.open{transform:translateX(0)}
+#cartDrawer .cd-head{
+  padding:18px;border-bottom:1px solid var(--stroke);
+  display:flex;align-items:center;justify-content:space-between;
+}
+#cartDrawer .cd-head h3{font-size:18px}
+#cartDrawer .cd-head button{
+  background:rgba(255,255,255,.1);border:none;color:#fff;
+  width:34px;height:34px;border-radius:10px;cursor:pointer;font-size:16px;
+}
+#cartItems{flex:1;overflow-y:auto;padding:14px}
+.cart-line{
+  display:flex;gap:10px;align-items:center;
+  padding:10px;border-radius:12px;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--stroke);
+  margin-bottom:10px;
+}
+.cart-line img,.cart-line .ph{
+  width:52px;height:52px;border-radius:10px;object-fit:cover;flex-shrink:0;
+  background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:20px;
+}
+.cart-line .info{flex:1;min-width:0}
+.cart-line .info .nm{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cart-line .info .pr{font-size:12px;color:var(--accent2);font-weight:800;margin-top:2px}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{
+  width:26px;height:26px;border-radius:8px;border:1px solid var(--stroke);
+  background:rgba(255,255,255,.06);color:#fff;cursor:pointer;font-weight:900;font-size:14px;
+  display:flex;align-items:center;justify-content:center;
+}
+.qty span{min-width:22px;text-align:center;font-weight:800;font-size:13px}
+.cart-rm{background:none;border:none;color:var(--danger);cursor:pointer;font-size:16px;padding:4px}
+#cartFooter{padding:16px;border-top:1px solid var(--stroke);background:rgba(255,255,255,.03)}
+#cartFooter .tot-row{display:flex;justify-content:space-between;font-size:15px;margin-bottom:10px}
+#cartFooter .tot-row b{color:var(--accent2);font-size:18px}
+#cartFooter .checkout{
+  width:100%;padding:14px;border:none;border-radius:12px;
+  background:linear-gradient(135deg,#25D366,#00e5ff);
+  color:#06301a;font-weight:900;font-size:15px;cursor:pointer;
+}
+.empty-cart{text-align:center;color:var(--muted);padding:40px 10px;font-size:14px}
+/* ================= TOAST ================= */
+#toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120%);
+  background:linear-gradient(90deg,var(--accent4),var(--accent3));
+  color:#08080f;font-weight:800;font-size:14px;
+  padding:12px 22px;border-radius:999px;
+  z-index:200;transition:transform .35s;box-shadow:0 12px 30px rgba(0,0,0,.5);
+  max-width:90vw;text-align:center;
+}
+#toast.show{transform:translateX(-50%) translateY(0)}
+/* ================= FOOTER ================= */
+footer{
+  margin-top:40px;
+  padding:30px 16px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  border-top:1px solid var(--stroke);
+  background:rgba(255,255,255,.02);
+}
+footer .brand{font-weight:900;color:#fff;font-size:15px;margin-bottom:6px}
+footer .links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+footer .links a{color:var(--accent3);text-decoration:none;font-weight:600}
+/* ================= RESPONSIVE ================= */
+@media(max-width:600px){
+  .card .media{height:150px}
+  .top-btns .glow-btn{flex:1 1 auto;justify-content:center;padding:12px 14px;font-size:13px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
 </style>
 </head>
 <body>
+
 <header>
-<h1>🛒 HARIOM GENERAL STORE</h1>
-<p>Manipurva, Thathiya Road, Tirwa, Kannauj</p>
-<p>✨ Sab Kuch Ek Hi Jagah - Sasta Aur Achha ✨</p>
-<img id="shopPhoto">
+  <div class="badge-top">⭐ Trusted Since 2015 • Manipurva, Tirwa ⭐</div>
+  <h1 id="mainTitle">🛒 HARIOM GENERAL STORE</h1>
+  <div class="sub">
+    <span>📍 Manipurva, Thathiya Road, Tirwa, Kannauj</span>
+    <span class="dot"></span>
+    <span>⏰ 7 AM – 9 PM</span>
+    <span class="dot"></span>
+    <span>✨ Sab Kuch Ek Hi Jagah</span>
+  </div>
+  <img id="shopPhoto" alt="Shop Photo">
 </header>
-<div class="marquee"><span>🔥 COPY • LADIES SAMAAN • CREAM POWDER • PLASTIC KURSI • BIRTHDAY SAMAAN • PATANG • FREE DELIVERY 3 KM 🔥</span></div>
-<div class="search"><input id="searchInput" oninput="render()" placeholder="🔍 Copy, Patang, Chawal... khojo"></div>
+
+<div class="ticker"><span>🔥 COPY • LADIES SAMAAN • CREAM POWDER • PLASTIC KURSI • BIRTHDAY SAMAAN • PATANG • GHAR KA SAARA SAMAAN • HOME DELIVERY AVAILABLE 🔥</span></div>
+
+<div class="stats">
+  <div class="stat"><div class="num" id="statItems">0</div><div class="lbl">Products</div></div>
+  <div class="stat"><div class="num" id="statCats">0</div><div class="lbl">Categories</div></div>
+  <div class="stat"><div class="num">4.8★</div><div class="lbl">Rating</div></div>
+  <div class="stat"><div class="num">2K+</div><div class="lbl">Happy Customers</div></div>
+</div>
+
 <div class="top-btns">
-<a class="glow-btn map" href="https://maps.app.goo.gl/EBnr8YEqCCUgEfxG8" target="_blank">📍 LOCATION</a>
-<a class="glow-btn wa" href="https://wa.me/916393074632?text=Namaste! Mujhe Hariom Store se samaan chahiye" target="_blank">💬 WHATSAPP ORDER</a>
-<a class="glow-btn call" href="tel:6393074632">📞 63930 74632</a>
-<button class="glow-btn admin-btn" onclick="openAdmin()">⚙️ ADMIN</button>
+  <a class="glow-btn map" href="https://maps.app.goo.gl/EBnr8YEqCCUgEfxG8" target="_blank" rel="noopener">📍 LOCATION</a>
+  <a class="glow-btn wa" id="waBtn" href="#" target="_blank" rel="noopener">💬 WHATSAPP ORDER</a>
+  <button class="glow-btn cart" onclick="openCart()">🛒 CART <span class="count" id="cartCount">0</span></button>
+  <button class="glow-btn admin-btn" onclick="openAdmin()">⚙️ ADMIN</button>
 </div>
+
+<!-- ================= ADMIN PANEL ================= -->
 <div id="adminPanel">
-<h2 style="text-align:center">⚙️ ADMIN PANEL</h2>
-<input id="itemName" placeholder="Samaan Ka Naam">
-<input id="itemDesc" placeholder="Detail">
-<input id="itemPrice" placeholder="Price - jaise 99">
-<label>Samaan Ki Photo:</label>
-<input type="file" id="itemPhoto" accept="image/*" onchange="readItemPhoto(event)">
-<img id="preview">
-<button onclick="addItem()">+ JODO</button>
-<button onclick="closeAdmin()" style="background:#333;color:#fff">BAND KARO</button>
-<p style="font-size:13px;text-align:center;margin-top:8px">Password: <b>1234</b></p>
+  <h2>⚙️ Admin Dashboard</h2>
+  <p class="subhint">Password: <b>1234</b> — Manage shop, products & stock</p>
+
+  <div class="admin-grid">
+    <div class="admin-box">
+      <h4>🏪 Shop Settings</h4>
+      <input id="shopName" placeholder="Dukaan Ka Naam" type="text">
+      <input id="shopNumber" placeholder="WhatsApp Number (91XXXXXXXXXX)" type="text">
+      <label>Dukaan Ki Photo:</label>
+      <input type="file" id="shopPhotoInput" accept="image/*" onchange="readShopPhoto(event)">
+      <button onclick="saveSettings()">💾 Save Settings</button>
+    </div>
+
+    <div class="admin-box">
+      <h4>📦 Add New Product</h4>
+      <input id="itemName" placeholder="Samaan Ka Naam" type="text">
+      <input id="itemDesc" placeholder="Detail / Description" type="text">
+      <input id="itemPrice" placeholder="Price (₹)" type="number" min="0" step="1">
+      <input id="itemMrp" placeholder="MRP (₹) — optional" type="number" min="0" step="1">
+      <input id="itemStock" placeholder="Stock Qty" type="number" min="0" step="1" value="10">
+      <label>Category:</label>
+      <input id="itemCat" placeholder="e.g. Stationery, Grocery" type="text">
+      <label>Samaan Ki Photo:</label>
+      <input type="file" id="itemPhoto" accept="image/*" onchange="readItemPhoto(event)">
+      <img id="preview" alt="Preview">
+      <button onclick="addItem()">+ Add Product</button>
+    </div>
+  </div>
+
+  <button onclick="closeAdmin()" class="ghost">✖ Band Karo</button>
+  <button onclick="resetAll()" class="ghost" style="background:rgba(255,45,85,.15);color:#ff8fa3">🗑 Reset All Data</button>
 </div>
-<div class="container" id="list"></div>
-<footer>HARIOM GENERAL STORE • Manipurva, Tirwa • 📞 6393074632</footer>
-<a class="float" href="https://wa.me/916393074632">💬</a>
+
+<!-- ================= TOOLBAR ================= -->
+<div class="toolbar-wrap">
+  <div class="toolbar">
+    <div class="search-box">
+      <span class="icon">🔍</span>
+      <input id="searchInput" placeholder="Search samaan... (copy, cream, patang)" type="text" oninput="applyFilters()">
+    </div>
+    <div class="chip-row" id="categoryChips"></div>
+  </div>
+</div>
+
+<!-- ================= PRODUCT GRID ================= -->
+<div class="container">
+  <div class="section-head">
+    <h2>Our <span>Products</span></h2>
+    <div class="hint" id="resultHint"></div>
+  </div>
+  <div class="grid" id="list"></div>
+</div>
+
+<!-- ================= CART DRAWER ================= -->
+<div id="cartOverlay" onclick="closeCart()"></div>
+<div id="cartDrawer">
+  <div class="cd-head">
+    <h3>🛒 Your Cart</h3>
+    <button onclick="closeCart()" aria-label="Close">✕</button>
+  </div>
+  <div id="cartItems"></div>
+  <div id="cartFooter">
+    <div class="tot-row"><span>Total</span><b id="cartTotal">₹0</b></div>
+    <button class="checkout" onclick="checkoutWhatsApp()">💬 Order on WhatsApp</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<footer>
+  <div class="brand">HARIOM GENERAL STORE</div>
+  <div>Manipurva, Thathiya Road, Tirwa, Kannauj — 209727</div>
+  <div class="links">
+    <a href="https://maps.app.goo.gl/EBnr8YEqCCUgEfxG8" target="_blank" rel="noopener">📍 Location</a>
+    <a href="#" id="footerWa" target="_blank" rel="noopener">💬 WhatsApp</a>
+    <a href="#" onclick="openAdmin();return false;">⚙️ Admin</a>
+  </div>
+  <div style="margin-top:14px;font-size:11px;opacity:.6">© 2024 HARIOM GENERAL STORE • Made With ❤️ in Kannauj</div>
+</footer>
+
 <script>
-let WA="916393074632";
-let defaultItems=[
-{name:"Copy - Kitab",desc:"Copy, Pen, Pencil, School ka samaan",photo:"",tag:"BEST SELLER",price:"₹20 se"},
-{name:"Ladies Samaan",desc:"Chudi, Bindi, Clip, Kangan",photo:"",tag:"NEW",price:"₹10 se"},
-{name:"Tel, Powder, Cream",desc:"Tel, Powder, Cream, Shampoo, Sabun",photo:"",tag:"OFFER",price:"₹49 se"},
-{name:"Plastic Kursi, Balti",desc:"Plastic Kursi, Balti, Tub",photo:"",tag:"NEW",price:"₹149 se"},
-{name:"Birthday Samaan",desc:"Gubbara, Candle, Topi, Party Samaan",photo:"",tag:"PARTY",price:"₹99 se"},
-{name:"Ghar Ka Samaan",desc:"Biscuit, Namkeen, Masale, Chai, Cheeni",photo:"",tag:"DAILY",price:"₹10 se"},
-{name:"Patang - Manjha",desc:"Patang, Manjha, Dor, Charkhi",photo:"",tag:"TRENDING",price:"₹5 se"}
-];
-let items=JSON.parse(localStorage.getItem('hariom_rgb'))||defaultItems;
-let tempPhoto="";
-function readItemPhoto(e){let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=()=>{tempPhoto=r.result; document.getElementById('preview').src=tempPhoto; document.getElementById('preview').style.display="block";}; r.readAsDataURL(f);}
-function render(){let q=(document.getElementById('searchInput')?.value||"").toLowerCase(); let box=document.getElementById('list'); box.innerHTML=""; items.forEach((it,i)=>{ if(q && !it.name.toLowerCase().includes(q) && !it.desc.toLowerCase().includes(q)) return; let img=it.photo?`<img src="${it.photo}">`:`<img src="https://via.placeholder.com/85?text=📸">`; box.innerHTML+=`<div class="card">${img}<div style="flex:1"><h3>${it.name}</h3><p>${it.desc}</p><span class="badge">🔥 ${it.tag||"NEW"}</span><div class="price">${it.price||""}</div><button class="orderBtn" onclick="orderItem('${it.name}')">💬 Order Karo</button></div><button class="del" onclick="deleteItem(${i})" style="display:none">Hatao</button></div>`;});}
-function orderItem(n){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent('Hi Hariom Store, Mujhe chahiye: '+n),'_blank')}
-function openAdmin(){let p=prompt("Admin Password Daalo"); if(p==="1234"){document.getElementById('adminPanel').style.display="block"; document.querySelectorAll('.del').forEach(b=>b.style.display="block");} else alert("Galat Password!");}
-function closeAdmin(){document.getElementById('adminPanel').style.display="none"; render();}
-function addItem(){let n=document.getElementById('itemName').value; let d=document.getElementById('itemDesc').value; let pr=document.getElementById('itemPrice').value; if(!n){alert("Naam to daalo!"); return;} items.push({name:n,desc:d,photo:tempPhoto,tag:"NEW",price:pr?"₹"+pr:""}); localStorage.setItem('hariom_rgb',JSON.stringify(items)); tempPhoto=""; document.getElementById('itemName').value=""; document.getElementById('itemDesc').value=""; document.getElementById('itemPrice').value=""; document.getElementById('preview').style.display="none"; render(); alert("Jod Diya!");}
-function deleteItem(i){if(confirm("Hatana hai?")){items.splice(i,1); localStorage.setItem('hariom_rgb',JSON.stringify(items)); render();}}
-render();
-</script>
-</body>
-</html>
+/* =========================================================
+   DATA MODEL
+   ========================================================= */
+const STORAGE_KEYS = {
+  items:'hariom_rgb_v2',
+  name:'hariom_name',
+  number:'hariom_number',
+  shopPhoto:'hariom_shop_photo',
+  cart:'hariom_cart_v2'
+};
+
+const defaultItems = [
+  // Stationery
+  {name:"Copy - Kitab", desc:"Copy, Pen, Pencil, School ka samaan", price:20, mrp:30, stock:100, cat:"Stationery", photo:"", tag:"BEST SELLER"},
+  {name:"Pen (Set of 5)", desc:"Smooth writing ball pens", price:25, mrp:40, stock:80, cat:"Stationery", photo:"", tag:"NEW"},
+  {name:"Pencil Box", desc:"Kids pencil box with sharpener", price:45, mrp:70, stock:40, cat:"Stationery", photo:"", tag:""},
+  {name:"Notebook (200 pg)", desc:"Single line ruled notebook", price:40, mrp:55, stock:120, cat:"Stationery", photo:"", tag:""},
+  // Ladies
+  {name:"Chudi Set", desc:"Colorful bangles set of 12", price:60, mrp:100, stock:50, cat:"Ladies", photo:"", tag:"HOT"},
+  {name:"Bindi Pack", desc:"Fancy bindi pack (mixed)", price:15, mrp:25, stock:200, cat:"Ladies", photo:"", tag:""},
+  {name:"Hair Clip Set", desc:"Stylish clips for girls", price:30, mrp:50, stock:70, cat:"Ladies", photo:"", tag:"NEW"},
+  {name:"Kangan (Pair)", desc:"Traditional bangles pair", price:50, mrp:80, stock:35, cat:"Ladies", photo:"", tag:""},
+  // Beauty
+  {name:"Tel (Hair Oil)", desc:"Coconut hair oil 200ml", price:80, mrp:110, stock:60, cat:"Beauty", photo:"", tag:"OFFER"},
+  {name:"Powder", desc:"Face powder for daily use", price:55, mrp:85, stock:45, cat:"Beauty", photo:"", tag:""},
+  {name:"Cream", desc:"Moisturizing cream 50g", price:70, mrp:100, stock:38, cat:"Beauty", photo:"", tag:""},
+  {name:"Shampoo Sachet", desc:"Pack of 10 shampoo sachets", price:30, mrp:45, stock:150, cat:"Beauty", photo:"", tag:""},
+  {name:"Sabun (Soap)", desc:"Bathing soap bar", price:35, mrp:50, stock:90, cat:"Beauty", photo:"", tag:""},
+  // Home
+  {name:"Plastic Kursi", desc:"Strong plastic chair", price:350, mrp:500, stock:15, cat:"Home", photo:"", tag:"NEW"},
+  {name:"Plastic Balti", desc:"20L plastic bucket", price:120, mrp:180, stock:25, cat:"Home", photo:"", tag:""},
+  {name:"Plastic Tub", desc:"Large washing tub", price:180, mrp:260, stock:12, cat:"
