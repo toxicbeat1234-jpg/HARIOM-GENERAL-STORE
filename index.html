@@ -46,14 +46,17 @@ body {
 /* ================= HEADER & NAVBAR ================= */
 header {
   text-align: center;
-  padding: 20px 16px;
+  padding: 16px;
   background: var(--panel);
   border-bottom: 1px solid var(--stroke);
   position: relative;
+}
+.header-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
+  margin-bottom: 12px;
 }
 .menu-btn {
   background: var(--bg); border: 1px solid var(--stroke); color: var(--text);
@@ -63,19 +66,29 @@ header {
 .menu-btn:active { transform: scale(0.95); }
 .header-content { flex: 1; text-align: left; }
 .header-content h1 {
-  font-size: clamp(18px, 4vw, 24px);
+  font-size: clamp(16px, 4vw, 22px);
   font-weight: 900;
   color: var(--accent1);
   margin-bottom: 2px;
+  line-height: 1.2;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.header-content .sub { color: var(--muted); font-size: 11px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.header-content .sub { 
+  color: var(--muted); font-size: 11px; font-weight: 500; 
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  display: flex; align-items: center; gap: 4px;
+}
 
-/* ✅ नया लोगो कंटेनर ताकि फोटो पूरी दिखे */
+/* ✅ नया लोगो कंटेनर ताकि फोटो पूरी दिखे और कटे नहीं */
 #shopPhoto {
-  width: 100%; max-width: 650px; max-height: 250px;
-  object-fit: contain; border-radius: var(--radius);
-  margin: 16px auto 0; display: none;
+  width: 100%;
+  height: auto;
+  max-height: 250px;
+  object-fit: contain;
+  border-radius: var(--radius);
+  margin: 0 auto;
+  display: none;
+  background: var(--bg);
 }
 
 /* ================= TICKER & STATS ================= */
@@ -276,15 +289,20 @@ footer { text-align: center; padding: 30px 20px; color: var(--muted); font-size:
 <body>
 
 <header>
-  <button class="menu-btn" onclick="openMenu()">☰</button>
-  <div class="header-content">
-    <h1 id="mainTitle">🛒 HARIOM GENERAL STORE</h1>
-    <div class="sub" id="subLine">📍 Manipurva, Thathiya Road, Tirwa</div>
+  <div class="header-top">
+    <button class="menu-btn" onclick="openMenu()">☰</button>
+    <div class="header-content">
+      <h1 id="mainTitle">🛒 HARIOM GENERAL STORE</h1>
+      <div class="sub" id="subLine">📍 Manipurva, Thathiya Road, Tirwa</div>
+    </div>
+    <div style="width: 40px;"></div>
   </div>
-  <div style="width: 40px;"></div>
+  
+  <!-- ✅ नया लोगो कंटेनर ताकि फोटो पूरी दिखे -->
+  <div class="shop-logo-container" id="logoContainer" style="display:none;">
+    <img id="shopPhoto" alt="Shop Logo">
+  </div>
 </header>
-
-<img id="shopPhoto" alt="Shop Photo" style="margin: 16px auto 0; display:none;">
 
 <div class="ticker"><span id="tickerText">🔥 COPY • LADIES SAMAAN • CREAM POWDER • PLASTIC KURSI 🔥</span></div>
 
@@ -448,8 +466,8 @@ footer { text-align: center; padding: 30px 20px; color: var(--muted); font-size:
 </footer>
 
 <script>
-// ✅ KEYS अपडेट की गई हैं ताकि पुराना डेटा क्रैश न हो
-const KEYS = { items:'hgs_items_v14', cart:'hgs_cart_v14', settings:'hgs_settings_v14', theme:'hgs_theme_v14' };
+// ✅ KEYS अपडेट की गई हैं ताकि पुराना कचरा डेटा न आए
+const KEYS = { items:'hgs_items_v15', cart:'hgs_cart_v15', settings:'hgs_settings_v15', theme:'hgs_theme_v15' };
 
 const DEFAULT_SETTINGS = {
   shopName: "HARIOM GENERAL STORE",
@@ -514,8 +532,13 @@ function render(){
   $('infoPhone').textContent = "+" + settings.shopNumber;
 
   const sp = $('shopPhoto');
-  if(settings.shopPhoto) { sp.src = settings.shopPhoto; sp.style.display = "block"; }
-  else { sp.style.display = "none"; }
+  const lc = $('logoContainer');
+  if(settings.shopPhoto) { 
+    sp.src = settings.shopPhoto; 
+    lc.style.display = "block"; 
+  } else { 
+    lc.style.display = "none"; 
+  }
 
   $('waBtn').href = "https://wa.me/" + settings.shopNumber + "?text=" + encodeURIComponent("Namaste! Samaan chahiye");
 
@@ -700,7 +723,7 @@ function readItemPhoto(e){
   });
 }
 
-// ✅ FIX: सही तरीके से प्रोडक्ट जोड़ना और अपडेट करना (डुप्लीकेट चेक हटा दिया गया है)
+// ✅ FIX: अब कोई भी प्रोडक्ट जुड़ने में रुकावट नहीं आएगी
 function addItem(){
   const name = $('itemName').value.trim();
   const price = Number($('itemPrice').value) || 0;
@@ -712,7 +735,7 @@ function addItem(){
     name: name, 
     price: price,
     desc: $('itemDesc').value.trim() || "No description",
-    mrp: Number($('itemMrp').value) || price, // अगर MRP नहीं डाला तो price ही MRP बन जाएगी
+    mrp: Number($('itemMrp').value) || price, 
     stock: Number($('itemStock').value) || 0,
     cat: $('itemCat').value.trim() || "Other",
     tag: $('itemTag').value.trim() || "NEW",
@@ -720,16 +743,13 @@ function addItem(){
   };
 
   if(editingIndex >= 0){
-    // अपडेट करना
     items[editingIndex] = { ...items[editingIndex], ...newItem, photo: tempPhoto || items[editingIndex].photo };
     showToast("✏️ Product Updated Successfully!");
   } else {
-    // नया प्रोडक्ट लिस्ट में जोड़ें (अब कोई रुकावट नहीं है)
     items.push(newItem); 
     showToast("✅ नया प्रोडक्ट जुड़ गया!");
   }
   
-  // डेटा सेव करें और स्क्रीन को अपडेट करें
   saveAll(); 
   render(); 
   resetItemForm();
